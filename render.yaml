@@ -1,0 +1,21 @@
+# Render Blueprint: creates the API web service. Create MongoDB on Atlas and paste its URI.
+services:
+  - type: web
+    name: careerhub-api
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false          # paste your MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true  # Render generates a strong random secret
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false          # your Vercel URL, e.g. https://careerhub.vercel.app
